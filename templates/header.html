@@ -1,0 +1,504 @@
+{% load static %}
+
+<!-- ======================================================
+     الشريط العلوي - منصة عسير السياحية
+====================================================== -->
+
+<style>
+    :root {
+        --aseer-dark: #2f1c12;
+        --aseer-brown: #5b3826;
+        --aseer-medium: #7a5037;
+        --aseer-gold: #b88a5a;
+        --aseer-beige: #ead8c2;
+        --aseer-light: #faf5ef;
+        --aseer-white: #ffffff;
+        --aseer-text: #2d2019;
+        --aseer-muted: #7b6b61;
+
+        --header-height: 78px;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .aseer-header {
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(91, 56, 38, 0.10);
+        transition: 0.3s ease;
+    }
+
+    .aseer-header.scrolled {
+        box-shadow: 0 10px 35px rgba(47, 28, 18, 0.10);
+    }
+
+    .aseer-navbar {
+        width: min(1200px, calc(100% - 32px));
+        min-height: var(--header-height);
+        margin: auto;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+    }
+
+    /* =========================
+       Logo
+    ========================= */
+
+    .aseer-brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+
+    .aseer-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        color: #fff;
+        font-size: 23px;
+
+        background:
+            linear-gradient(
+                135deg,
+                var(--aseer-dark),
+                var(--aseer-medium)
+            );
+
+        box-shadow: 0 8px 25px rgba(91, 56, 38, 0.25);
+    }
+
+    .aseer-brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+    }
+
+    .aseer-brand-title {
+        color: var(--aseer-dark);
+        font-size: 19px;
+        font-weight: 900;
+    }
+
+    .aseer-brand-subtitle {
+        color: var(--aseer-muted);
+        font-size: 11px;
+        margin-top: 2px;
+    }
+
+    /* =========================
+       Navigation
+    ========================= */
+
+    .aseer-nav-links {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .aseer-nav-links a {
+        display: block;
+        padding: 10px 13px;
+        border-radius: 12px;
+
+        color: #48362b;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+
+        transition: 0.25s ease;
+    }
+
+    .aseer-nav-links a:hover {
+        color: var(--aseer-brown);
+        background: #f7eee5;
+    }
+
+    /* =========================
+       Actions
+    ========================= */
+
+    .aseer-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-shrink: 0;
+    }
+
+    .aseer-login-btn,
+    .aseer-register-btn {
+        min-height: 42px;
+        padding: 0 17px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 13px;
+
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 800;
+
+        transition: 0.25s ease;
+    }
+
+    .aseer-login-btn {
+        color: var(--aseer-brown);
+        border: 1px solid #e3d2c3;
+        background: #fff;
+    }
+
+    .aseer-login-btn:hover {
+        background: #f8f1ea;
+    }
+
+    .aseer-register-btn {
+        color: #fff;
+
+        background:
+            linear-gradient(
+                135deg,
+                var(--aseer-brown),
+                var(--aseer-medium)
+            );
+
+        box-shadow: 0 8px 22px rgba(91, 56, 38, 0.18);
+    }
+
+    .aseer-register-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(91, 56, 38, 0.25);
+    }
+
+    /* =========================
+       Mobile Menu
+    ========================= */
+
+    .aseer-menu-btn {
+        display: none;
+
+        width: 44px;
+        height: 44px;
+
+        border: 0;
+        border-radius: 13px;
+
+        background: #f4e9df;
+        color: var(--aseer-dark);
+
+        cursor: pointer;
+        font-size: 21px;
+    }
+
+    .aseer-mobile-menu {
+        display: none;
+    }
+
+    @media (max-width: 1000px) {
+
+        .aseer-nav-links,
+        .aseer-header-actions {
+            display: none;
+        }
+
+        .aseer-menu-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .aseer-mobile-menu {
+            display: block;
+
+            max-height: 0;
+            overflow: hidden;
+
+            background: #fff;
+
+            transition: max-height 0.35s ease;
+        }
+
+        .aseer-mobile-menu.open {
+            max-height: 520px;
+            border-top: 1px solid #f0e5dc;
+        }
+
+        .aseer-mobile-inner {
+            width: min(1200px, calc(100% - 32px));
+            margin: auto;
+            padding: 15px 0 20px;
+        }
+
+        .aseer-mobile-menu a {
+            display: block;
+
+            padding: 13px 15px;
+            margin-bottom: 5px;
+
+            border-radius: 12px;
+
+            color: var(--aseer-text);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .aseer-mobile-menu a:hover {
+            background: #f8f1ea;
+        }
+
+        .aseer-mobile-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .aseer-mobile-actions a {
+            text-align: center;
+            margin: 0;
+        }
+
+        .aseer-mobile-actions .aseer-register-mobile {
+            color: #fff;
+            background: var(--aseer-brown);
+        }
+    }
+
+    @media (max-width: 520px) {
+
+        .aseer-navbar {
+            min-height: 68px;
+        }
+
+        .aseer-logo {
+            width: 43px;
+            height: 43px;
+        }
+
+        .aseer-brand-title {
+            font-size: 17px;
+        }
+
+        .aseer-brand-subtitle {
+            display: none;
+        }
+    }
+</style>
+
+
+<header class="aseer-header" id="aseerHeader">
+
+    <nav class="aseer-navbar">
+
+        <!-- Logo -->
+        <a href="/" class="aseer-brand">
+
+            <div class="aseer-logo">
+                ⛰
+            </div>
+
+            <div class="aseer-brand-text">
+                <span class="aseer-brand-title">
+                    عسير
+                </span>
+
+                <span class="aseer-brand-subtitle">
+                    منصتك لاكتشاف الجنوب
+                </span>
+            </div>
+
+        </a>
+
+
+        <!-- Navigation -->
+        <ul class="aseer-nav-links">
+
+            <li>
+                <a href="/">
+                    الرئيسية
+                </a>
+            </li>
+
+            <li>
+                <a href="#hotels">
+                    الفنادق
+                </a>
+            </li>
+
+            <li>
+                <a href="#vehicles">
+                    السيارات
+                </a>
+            </li>
+
+            <li>
+                <a href="#restaurants">
+                    المطاعم والكافيهات
+                </a>
+            </li>
+
+            <li>
+                <a href="#destinations">
+                    الوجهات
+                </a>
+            </li>
+
+            <li>
+                <a href="#about">
+                    عن المنصة
+                </a>
+            </li>
+
+        </ul>
+
+
+        <!-- User Actions -->
+        <div class="aseer-header-actions">
+
+            <a href="/accounts/login/" class="aseer-login-btn">
+                تسجيل الدخول
+            </a>
+
+            <a href="/accounts/register/" class="aseer-register-btn">
+                إنشاء حساب
+            </a>
+
+        </div>
+
+
+        <!-- Mobile Button -->
+        <button
+            type="button"
+            class="aseer-menu-btn"
+            id="aseerMenuButton"
+            aria-label="فتح القائمة"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
+    </nav>
+
+
+    <!-- Mobile Menu -->
+    <div class="aseer-mobile-menu" id="aseerMobileMenu">
+
+        <div class="aseer-mobile-inner">
+
+            <a href="/">الرئيسية</a>
+
+            <a href="#hotels">الفنادق</a>
+
+            <a href="#vehicles">السيارات</a>
+
+            <a href="#restaurants">
+                المطاعم والكافيهات
+            </a>
+
+            <a href="#destinations">
+                الوجهات السياحية
+            </a>
+
+            <a href="#about">
+                عن المنصة
+            </a>
+
+
+            <div class="aseer-mobile-actions">
+
+                <a href="/accounts/login/">
+                    تسجيل الدخول
+                </a>
+
+                <a
+                    href="/accounts/register/"
+                    class="aseer-register-mobile"
+                >
+                    إنشاء حساب
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<script>
+    (() => {
+        "use strict";
+
+        const header = document.getElementById("aseerHeader");
+        const menuButton = document.getElementById("aseerMenuButton");
+        const mobileMenu = document.getElementById("aseerMobileMenu");
+
+        if (header) {
+            window.addEventListener(
+                "scroll",
+                () => {
+                    header.classList.toggle(
+                        "scrolled",
+                        window.scrollY > 10
+                    );
+                },
+                { passive: true }
+            );
+        }
+
+        if (menuButton && mobileMenu) {
+
+            menuButton.addEventListener("click", () => {
+
+                const isOpen =
+                    mobileMenu.classList.toggle("open");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+                menuButton.textContent =
+                    isOpen ? "✕" : "☰";
+            });
+
+            mobileMenu.querySelectorAll("a").forEach((link) => {
+
+                link.addEventListener("click", () => {
+
+                    mobileMenu.classList.remove("open");
+
+                    menuButton.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                    menuButton.textContent = "☰";
+                });
+
+            });
+
+        }
+    })();
+</script>

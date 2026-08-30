@@ -1,0 +1,2459 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="منصة عسير السياحية لحجز الفنادق والسيارات والمطاعم والكافيهات واكتشاف أجمل الوجهات السياحية في منطقة عسير."
+    >
+
+    <title>
+        عسير | منصة سياحية متكاملة
+    </title>
+
+
+    <style>
+
+        :root {
+            --brown-950: #21140e;
+            --brown-900: #2f1c12;
+            --brown-800: #43291c;
+            --brown-700: #5b3826;
+            --brown-600: #765039;
+            --brown-500: #967054;
+
+            --gold: #c79a63;
+
+            --cream: #f3e7d8;
+            --cream-2: #faf5ee;
+            --white: #ffffff;
+
+            --text: #30221a;
+            --muted: #76665c;
+
+            --border: rgba(83, 53, 36, 0.11);
+
+            --shadow:
+                0 20px 60px rgba(55, 32, 21, 0.10);
+        }
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family:
+                Tahoma,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            direction: rtl;
+
+            background:
+                var(--cream-2);
+
+            color:
+                var(--text);
+
+            line-height: 1.7;
+
+            overflow-x: hidden;
+        }
+
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+
+        img {
+            max-width: 100%;
+        }
+
+
+        a {
+            color: inherit;
+        }
+
+
+        /* ==============================================
+           Shared
+        ============================================== */
+
+        .home-container {
+
+            width:
+                min(
+                    1200px,
+                    calc(100% - 36px)
+                );
+
+            margin-inline: auto;
+        }
+
+
+        .home-section {
+            padding: 90px 0;
+        }
+
+
+        .home-section-title {
+
+            text-align: center;
+
+            margin-bottom: 45px;
+        }
+
+
+        .home-section-badge {
+
+            display: inline-flex;
+
+            padding: 7px 15px;
+
+            border-radius: 999px;
+
+            background: #f0e1d0;
+
+            color: var(--brown-700);
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            margin-bottom: 12px;
+        }
+
+
+        .home-section-title h2 {
+
+            font-size:
+                clamp(
+                    27px,
+                    4vw,
+                    42px
+                );
+
+            color: var(--brown-900);
+
+            line-height: 1.25;
+        }
+
+
+        .home-section-title p {
+
+            max-width: 670px;
+
+            margin: 13px auto 0;
+
+            color: var(--muted);
+
+            font-size: 15px;
+        }
+
+
+        /* ==============================================
+           Hero
+        ============================================== */
+
+        .hero {
+
+            position: relative;
+
+            min-height: 670px;
+
+            display: flex;
+
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(29, 17, 11, 0.93),
+                    rgba(49, 29, 18, 0.70),
+                    rgba(49, 29, 18, 0.25)
+                ),
+                url(
+                    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85"
+                )
+                center / cover no-repeat;
+
+            isolation: isolate;
+        }
+
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            z-index: -1;
+
+            background:
+                radial-gradient(
+                    circle at 72% 15%,
+                    rgba(218, 177, 122, 0.18),
+                    transparent 33%
+                );
+        }
+
+
+        .hero-content {
+
+            max-width: 710px;
+
+            color: #fff;
+
+            padding: 85px 0 130px;
+        }
+
+
+        .hero-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 8px 15px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(255, 255, 255, 0.11);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.18);
+
+            backdrop-filter: blur(10px);
+
+            font-size: 13px;
+
+            margin-bottom: 21px;
+        }
+
+
+        .hero h1 {
+
+            font-size:
+                clamp(
+                    40px,
+                    7vw,
+                    70px
+                );
+
+            line-height: 1.14;
+
+            margin-bottom: 19px;
+
+            letter-spacing: -1px;
+        }
+
+
+        .hero h1 span {
+
+            color: #e1b981;
+        }
+
+
+        .hero p {
+
+            max-width: 620px;
+
+            color: #eee3d8;
+
+            font-size:
+                clamp(
+                    16px,
+                    2vw,
+                    19px
+                );
+
+            margin-bottom: 30px;
+        }
+
+
+        .hero-actions {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+        }
+
+
+        .hero-primary,
+        .hero-secondary {
+
+            min-height: 51px;
+
+            padding: 0 23px;
+
+            border-radius: 14px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-decoration: none;
+
+            font-weight: 900;
+
+            transition: 0.25s ease;
+        }
+
+
+        .hero-primary {
+
+            background: #fff;
+
+            color: var(--brown-900);
+        }
+
+
+        .hero-primary:hover {
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        .hero-secondary {
+
+            color: #fff;
+
+            border:
+                1px solid rgba(255,255,255,.28);
+
+            background:
+                rgba(255,255,255,.08);
+
+            backdrop-filter: blur(10px);
+        }
+
+
+        .hero-secondary:hover {
+
+            background:
+                rgba(255,255,255,.16);
+        }
+
+
+        /* ==============================================
+           Search Box
+        ============================================== */
+
+        .search-wrapper {
+
+            position: relative;
+
+            z-index: 20;
+
+            margin-top: -70px;
+        }
+
+
+        .travel-search {
+
+            background: #fff;
+
+            border:
+                1px solid rgba(93, 58, 36, 0.08);
+
+            border-radius: 24px;
+
+            padding: 18px;
+
+            box-shadow:
+                0 28px 65px rgba(55, 32, 21, 0.18);
+        }
+
+
+        .search-tabs {
+
+            display: flex;
+
+            gap: 7px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 16px;
+        }
+
+
+        .search-tab {
+
+            border: 0;
+
+            padding: 10px 17px;
+
+            border-radius: 11px;
+
+            background: #f7f1eb;
+
+            color: var(--brown-600);
+
+            cursor: pointer;
+
+            font-weight: 800;
+
+            transition: .2s;
+        }
+
+
+        .search-tab.active {
+
+            background:
+                var(--brown-700);
+
+            color: #fff;
+        }
+
+
+        .search-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.4fr
+                1fr
+                1fr
+                .8fr
+                auto;
+
+            gap: 10px;
+
+            align-items: end;
+        }
+
+
+        .search-field label {
+
+            display: block;
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            color: var(--brown-700);
+
+            margin: 0 3px 6px;
+        }
+
+
+        .search-field input,
+        .search-field select {
+
+            width: 100%;
+
+            min-height: 49px;
+
+            padding: 0 13px;
+
+            border:
+                1px solid #eaded3;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            color: var(--text);
+
+            background: #fff;
+
+            transition: .2s;
+        }
+
+
+        .search-field input:focus,
+        .search-field select:focus {
+
+            border-color:
+                var(--brown-500);
+
+            box-shadow:
+                0 0 0 4px rgba(150,112,84,.10);
+        }
+
+
+        .search-submit {
+
+            border: 0;
+
+            min-height: 49px;
+
+            padding: 0 24px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--brown-700),
+                    var(--brown-900)
+                );
+
+            color: #fff;
+
+            cursor: pointer;
+
+            font-weight: 900;
+
+            box-shadow:
+                0 10px 24px rgba(91,56,38,.18);
+
+            transition: .2s;
+        }
+
+
+        .search-submit:hover {
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* ==============================================
+           Service Categories
+        ============================================== */
+
+        .services-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .service-card {
+
+            position: relative;
+
+            overflow: hidden;
+
+            min-height: 230px;
+
+            padding: 29px;
+
+            border-radius: 25px;
+
+            background: #fff;
+
+            border:
+                1px solid var(--border);
+
+            box-shadow:
+                0 8px 30px rgba(63,37,23,.06);
+
+            text-decoration: none;
+
+            transition:
+                transform .28s ease,
+                box-shadow .28s ease;
+        }
+
+
+        .service-card:hover {
+
+            transform:
+                translateY(-8px);
+
+            box-shadow:
+                var(--shadow);
+        }
+
+
+        .service-card::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+
+            height: 150px;
+
+            border-radius: 50%;
+
+            left: -70px;
+
+            bottom: -70px;
+
+            background:
+                #f4e6d7;
+        }
+
+
+        .service-icon {
+
+            width: 62px;
+
+            height: 62px;
+
+            border-radius: 18px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--brown-700),
+                    var(--brown-900)
+                );
+
+            color: #fff;
+
+            font-size: 28px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .service-card h3 {
+
+            font-size: 20px;
+
+            color: var(--brown-900);
+
+            margin-bottom: 7px;
+        }
+
+
+        .service-card p {
+
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+
+        /* ==============================================
+           Destination Cards
+        ============================================== */
+
+        .destinations-section {
+
+            background:
+                #efe2d2;
+        }
+
+
+        .destinations-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.2fr 1fr 1fr;
+
+            gap: 18px;
+        }
+
+
+        .destination-card {
+
+            min-height: 370px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 25px;
+
+            isolation: isolate;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            padding: 26px;
+
+            color: #fff;
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(35,20,12,.90),
+                    rgba(35,20,12,.12)
+                ),
+                url(
+                    "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1100&q=80"
+                )
+                center / cover;
+
+            box-shadow:
+                0 18px 45px rgba(60,35,20,.13);
+        }
+
+
+        .destination-card:nth-child(2) {
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(35,20,12,.90),
+                    rgba(35,20,12,.10)
+                ),
+                url(
+                    "https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1000&q=80"
+                )
+                center / cover;
+        }
+
+
+        .destination-card:nth-child(3) {
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(35,20,12,.90),
+                    rgba(35,20,12,.10)
+                ),
+                url(
+                    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80"
+                )
+                center / cover;
+        }
+
+
+        .destination-content {
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .destination-content span {
+
+            font-size: 12px;
+
+            color: #f1d3ab;
+        }
+
+
+        .destination-content h3 {
+
+            font-size: 26px;
+
+            margin: 3px 0 4px;
+        }
+
+
+        .destination-content p {
+
+            color: #eadfd6;
+
+            font-size: 14px;
+        }
+
+
+        /* ==============================================
+           Hotels
+        ============================================== */
+
+        .cards-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .listing-card {
+
+            background: #fff;
+
+            overflow: hidden;
+
+            border-radius: 24px;
+
+            border:
+                1px solid var(--border);
+
+            box-shadow:
+                0 8px 30px rgba(55,32,21,.06);
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+        }
+
+
+        .listing-card:hover {
+
+            transform:
+                translateY(-7px);
+
+            box-shadow:
+                var(--shadow);
+        }
+
+
+        .listing-image {
+
+            height: 220px;
+
+            position: relative;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #8b654a,
+                    #3d271c
+                );
+        }
+
+
+        .listing-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+
+        .listing-badge {
+
+            position: absolute;
+
+            top: 14px;
+
+            right: 14px;
+
+            padding: 6px 11px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(255,255,255,.94);
+
+            color: var(--brown-800);
+
+            font-size: 11px;
+
+            font-weight: 900;
+        }
+
+
+        .listing-body {
+
+            padding: 20px;
+        }
+
+
+        .listing-location {
+
+            color: var(--brown-500);
+
+            font-size: 12px;
+
+            font-weight: 800;
+        }
+
+
+        .listing-body h3 {
+
+            margin: 5px 0 7px;
+
+            color: var(--brown-900);
+
+            font-size: 20px;
+        }
+
+
+        .listing-desc {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            min-height: 45px;
+        }
+
+
+        .listing-footer {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-top: 17px;
+
+            padding-top: 15px;
+
+            border-top:
+                1px solid #f1e8e0;
+        }
+
+
+        .listing-rating {
+
+            font-size: 13px;
+
+            color: #9a6d3c;
+
+            font-weight: 900;
+        }
+
+
+        .listing-link {
+
+            color: var(--brown-700);
+
+            font-size: 13px;
+
+            text-decoration: none;
+
+            font-weight: 900;
+        }
+
+
+        /* ==============================================
+           Experience Banner
+        ============================================== */
+
+        .experience {
+
+            padding:
+                100px 0;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--brown-950),
+                    var(--brown-700)
+                );
+
+            color: #fff;
+
+            overflow: hidden;
+
+            position: relative;
+        }
+
+
+        .experience::before,
+        .experience::after {
+
+            content: "";
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.05);
+        }
+
+
+        .experience::before {
+
+            width: 380px;
+
+            height: 380px;
+
+            top: -170px;
+
+            left: -80px;
+        }
+
+
+        .experience::after {
+
+            width: 230px;
+
+            height: 230px;
+
+            right: 6%;
+
+            bottom: -100px;
+        }
+
+
+        .experience-inner {
+
+            position: relative;
+
+            z-index: 2;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            align-items: center;
+
+            gap: 65px;
+        }
+
+
+        .experience h2 {
+
+            font-size:
+                clamp(
+                    30px,
+                    5vw,
+                    50px
+                );
+
+            line-height: 1.25;
+
+            margin-bottom: 15px;
+        }
+
+
+        .experience p {
+
+            color: #e7d9cf;
+
+            max-width: 610px;
+        }
+
+
+        .experience-features {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 13px;
+        }
+
+
+        .experience-item {
+
+            padding: 18px;
+
+            border-radius: 16px;
+
+            background:
+                rgba(255,255,255,.07);
+
+            border:
+                1px solid rgba(255,255,255,.09);
+        }
+
+
+        .experience-item strong {
+
+            display: block;
+
+            margin-bottom: 4px;
+        }
+
+
+        .experience-item span {
+
+            color: #dfcfc4;
+
+            font-size: 12px;
+        }
+
+
+        /* ==============================================
+           Stats
+        ============================================== */
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+        }
+
+
+        .stat-card {
+
+            padding: 28px 20px;
+
+            text-align: center;
+
+            background: #fff;
+
+            border-radius: 19px;
+
+            border:
+                1px solid var(--border);
+        }
+
+
+        .stat-number {
+
+            color: var(--brown-700);
+
+            font-size: 34px;
+
+            font-weight: 900;
+
+            display: block;
+        }
+
+
+        .stat-label {
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+
+        /* ==============================================
+           Responsive
+        ============================================== */
+
+        @media (max-width: 1050px) {
+
+            .search-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+
+            .search-submit {
+
+                grid-column:
+                    span 2;
+            }
+
+
+            .services-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            .cards-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            .destinations-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            .destination-card:first-child {
+
+                grid-column:
+                    span 2;
+            }
+
+        }
+
+
+        @media (max-width: 780px) {
+
+            .hero {
+
+                min-height: 620px;
+            }
+
+
+            .hero-content {
+
+                padding-top: 70px;
+            }
+
+
+            .experience-inner {
+
+                grid-template-columns: 1fr;
+
+                gap: 35px;
+            }
+
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+        }
+
+
+        @media (max-width: 620px) {
+
+            .home-section {
+
+                padding: 65px 0;
+            }
+
+
+            .hero {
+
+                min-height: 600px;
+            }
+
+
+            .hero-actions {
+
+                display: grid;
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .travel-search {
+
+                padding: 14px;
+            }
+
+
+            .search-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .search-submit {
+
+                grid-column: auto;
+            }
+
+
+            .services-grid,
+            .cards-grid,
+            .destinations-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .destination-card:first-child {
+
+                grid-column: auto;
+            }
+
+
+            .destination-card {
+
+                min-height: 320px;
+            }
+
+
+            .experience-features {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .stats-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     استدعاء الشريط العلوي
+====================================================== -->
+
+{% include "header.html" %}
+
+
+<!-- ======================================================
+     Hero
+====================================================== -->
+
+<main>
+
+    <section class="hero">
+
+        <div class="home-container">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    ⛰ اكتشف جمال منطقة عسير
+                </div>
+
+                <h1>
+                    رحلتك إلى
+                    <span>عسير</span>
+                    تبدأ من هنا
+                </h1>
+
+                <p>
+                    منصة سياحية متكاملة تساعدك على اكتشاف
+                    أجمل الوجهات في عسير وحجز الفنادق
+                    والسيارات والمطاعم والكافيهات من مكان واحد.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a
+                        href="#destinations"
+                        class="hero-primary"
+                    >
+                        استكشف عسير
+                    </a>
+
+                    <a
+                        href="#hotels"
+                        class="hero-secondary"
+                    >
+                        ابدأ الحجز
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         Search
+    =================================================== -->
+
+    <section class="search-wrapper">
+
+        <div class="home-container">
+
+            <div class="travel-search">
+
+                <div
+                    class="search-tabs"
+                    id="searchTabs"
+                >
+
+                    <button
+                        class="search-tab active"
+                        data-type="hotel"
+                        type="button"
+                    >
+                        🏨 فنادق
+                    </button>
+
+                    <button
+                        class="search-tab"
+                        data-type="vehicle"
+                        type="button"
+                    >
+                        🚗 سيارات
+                    </button>
+
+                    <button
+                        class="search-tab"
+                        data-type="restaurant"
+                        type="button"
+                    >
+                        🍽 مطاعم
+                    </button>
+
+                    <button
+                        class="search-tab"
+                        data-type="cafe"
+                        type="button"
+                    >
+                        ☕ كافيهات
+                    </button>
+
+                </div>
+
+
+                <form
+                    class="search-grid"
+                    id="homeSearchForm"
+                >
+
+                    <div class="search-field">
+
+                        <label for="destination">
+                            الوجهة
+                        </label>
+
+                        <select id="destination">
+
+                            <option value="">
+                                اختر المدينة
+                            </option>
+
+                            <option value="abha">
+                                أبها
+                            </option>
+
+                            <option value="khamis">
+                                خميس مشيط
+                            </option>
+
+                            <option value="tanomah">
+                                تنومة
+                            </option>
+
+                            <option value="namas">
+                                النماص
+                            </option>
+
+                            <option value="mahayel">
+                                محايل عسير
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="search-field">
+
+                        <label for="checkIn">
+                            تاريخ الوصول
+                        </label>
+
+                        <input
+                            type="date"
+                            id="checkIn"
+                        >
+
+                    </div>
+
+
+                    <div class="search-field">
+
+                        <label for="checkOut">
+                            تاريخ المغادرة
+                        </label>
+
+                        <input
+                            type="date"
+                            id="checkOut"
+                        >
+
+                    </div>
+
+
+                    <div class="search-field">
+
+                        <label for="guests">
+                            عدد الأشخاص
+                        </label>
+
+                        <select id="guests">
+
+                            <option value="1">
+                                شخص واحد
+                            </option>
+
+                            <option value="2">
+                                شخصان
+                            </option>
+
+                            <option value="3">
+                                3 أشخاص
+                            </option>
+
+                            <option value="4">
+                                4 أشخاص
+                            </option>
+
+                            <option value="5">
+                                5+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="search-submit"
+                    >
+                        بحث
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         Services
+    =================================================== -->
+
+    <section class="home-section">
+
+        <div class="home-container">
+
+            <div class="home-section-title">
+
+                <span class="home-section-badge">
+                    كل رحلتك في مكان واحد
+                </span>
+
+                <h2>
+                    ماذا تريد أن تحجز؟
+                </h2>
+
+                <p>
+                    خطط لرحلتك في عسير بسهولة من خلال
+                    مجموعة متكاملة من الخدمات السياحية.
+                </p>
+
+            </div>
+
+
+            <div class="services-grid">
+
+                <a
+                    href="#hotels"
+                    class="service-card"
+                >
+
+                    <div class="service-icon">
+                        🏨
+                    </div>
+
+                    <h3>
+                        الفنادق
+                    </h3>
+
+                    <p>
+                        اكتشف الفنادق والمنتجعات
+                        والإقامات المميزة في عسير.
+                    </p>
+
+                </a>
+
+
+                <a
+                    href="#vehicles"
+                    class="service-card"
+                >
+
+                    <div class="service-icon">
+                        🚗
+                    </div>
+
+                    <h3>
+                        تأجير السيارات
+                    </h3>
+
+                    <p>
+                        اختر السيارة المناسبة لرحلتك
+                        وتنقل بحرية بين مدن عسير.
+                    </p>
+
+                </a>
+
+
+                <a
+                    href="#restaurants"
+                    class="service-card"
+                >
+
+                    <div class="service-icon">
+                        🍽
+                    </div>
+
+                    <h3>
+                        المطاعم
+                    </h3>
+
+                    <p>
+                        اكتشف المطاعم المحلية
+                        وتجارب الطعام المميزة.
+                    </p>
+
+                </a>
+
+
+                <a
+                    href="#restaurants"
+                    class="service-card"
+                >
+
+                    <div class="service-icon">
+                        ☕
+                    </div>
+
+                    <h3>
+                        الكافيهات
+                    </h3>
+
+                    <p>
+                        جلسات رائعة وإطلالات جميلة
+                        وأفضل مقاهي المنطقة.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         Destinations
+    =================================================== -->
+
+    <section
+        class="home-section destinations-section"
+        id="destinations"
+    >
+
+        <div class="home-container">
+
+            <div class="home-section-title">
+
+                <span class="home-section-badge">
+                    اكتشف المنطقة
+                </span>
+
+                <h2>
+                    وجهات تستحق الزيارة
+                </h2>
+
+                <p>
+                    الطبيعة الجبلية والضباب والتراث
+                    تجعل عسير تجربة سياحية مختلفة.
+                </p>
+
+            </div>
+
+
+            <div class="destinations-grid">
+
+                <article class="destination-card">
+
+                    <div class="destination-content">
+
+                        <span>
+                            أبها
+                        </span>
+
+                        <h3>
+                            السودة
+                        </h3>
+
+                        <p>
+                            الجبال والضباب والمناظر
+                            الطبيعية الخلابة.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="destination-card">
+
+                    <div class="destination-content">
+
+                        <span>
+                            أبها
+                        </span>
+
+                        <h3>
+                            جبل ذرة
+                        </h3>
+
+                        <p>
+                            إطلالات رائعة على مدينة أبها.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="destination-card">
+
+                    <div class="destination-content">
+
+                        <span>
+                            عسير
+                        </span>
+
+                        <h3>
+                            القرى التراثية
+                        </h3>
+
+                        <p>
+                            تجربة تجمع التاريخ
+                            والتراث والثقافة المحلية.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         Hotels
+    =================================================== -->
+
+    <section
+        class="home-section"
+        id="hotels"
+    >
+
+        <div class="home-container">
+
+            <div class="home-section-title">
+
+                <span class="home-section-badge">
+                    إقامة مميزة
+                </span>
+
+                <h2>
+                    فنادق مقترحة
+                </h2>
+
+                <p>
+                    نماذج مؤقتة للواجهة، وبعد ربط
+                    قاعدة البيانات سنعرض الفنادق
+                    المسجلة في لوحة التحكم تلقائيًا.
+                </p>
+
+            </div>
+
+
+            <div class="cards-grid">
+
+                <article class="listing-card">
+
+                    <div class="listing-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+                            alt="فندق في عسير"
+                            loading="lazy"
+                        >
+
+                        <span class="listing-badge">
+                            مميز
+                        </span>
+
+                    </div>
+
+                    <div class="listing-body">
+
+                        <span class="listing-location">
+                            📍 أبها
+                        </span>
+
+                        <h3>
+                            إقامة السحاب
+                        </h3>
+
+                        <p class="listing-desc">
+                            إقامة هادئة بإطلالة
+                            جميلة وأجواء مناسبة للعائلة.
+                        </p>
+
+                        <div class="listing-footer">
+
+                            <span class="listing-rating">
+                                ★ 4.8
+                            </span>
+
+                            <a
+                                href="#"
+                                class="listing-link"
+                            >
+                                عرض التفاصيل ←
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="listing-card">
+
+                    <div class="listing-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80"
+                            alt="منتجع في عسير"
+                            loading="lazy"
+                        >
+
+                        <span class="listing-badge">
+                            الأكثر طلبًا
+                        </span>
+
+                    </div>
+
+                    <div class="listing-body">
+
+                        <span class="listing-location">
+                            📍 السودة
+                        </span>
+
+                        <h3>
+                            منتجع الجبل
+                        </h3>
+
+                        <p class="listing-desc">
+                            تجربة إقامة وسط الأجواء
+                            الجبلية والطبيعة الساحرة.
+                        </p>
+
+                        <div class="listing-footer">
+
+                            <span class="listing-rating">
+                                ★ 4.7
+                            </span>
+
+                            <a
+                                href="#"
+                                class="listing-link"
+                            >
+                                عرض التفاصيل ←
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="listing-card">
+
+                    <div class="listing-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=80"
+                            alt="فندق سياحي"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="listing-body">
+
+                        <span class="listing-location">
+                            📍 خميس مشيط
+                        </span>
+
+                        <h3>
+                            فندق عسير
+                        </h3>
+
+                        <p class="listing-desc">
+                            موقع مميز وخدمات مناسبة
+                            لرحلات العمل والعائلات.
+                        </p>
+
+                        <div class="listing-footer">
+
+                            <span class="listing-rating">
+                                ★ 4.6
+                            </span>
+
+                            <a
+                                href="#"
+                                class="listing-link"
+                            >
+                                عرض التفاصيل ←
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         Vehicle teaser
+    =================================================== -->
+
+    <section
+        class="experience"
+        id="vehicles"
+    >
+
+        <div class="home-container">
+
+            <div class="experience-inner">
+
+                <div>
+
+                    <span class="hero-badge">
+                        🚗 استكشف براحتك
+                    </span>
+
+                    <h2>
+                        سيارة واحدة،
+                        وعسير كلها أمامك
+                    </h2>
+
+                    <p>
+                        احجز سيارتك من شركات تأجير
+                        موثوقة وتنقل بين أبها والسودة
+                        وخميس مشيط وتنومة والنماص بسهولة.
+                    </p>
+
+                </div>
+
+
+                <div class="experience-features">
+
+                    <div class="experience-item">
+
+                        <strong>
+                            خيارات متعددة
+                        </strong>
+
+                        <span>
+                            سيارات اقتصادية وعائلية وفاخرة.
+                        </span>
+
+                    </div>
+
+
+                    <div class="experience-item">
+
+                        <strong>
+                            حجز سهل
+                        </strong>
+
+                        <span>
+                            اختر موعد الاستلام والإرجاع.
+                        </span>
+
+                    </div>
+
+
+                    <div class="experience-item">
+
+                        <strong>
+                            مقدمو خدمة
+                        </strong>
+
+                        <span>
+                            شركات تأجير يمكن اعتمادها
+                            من إدارة المنصة.
+                        </span>
+
+                    </div>
+
+
+                    <div class="experience-item">
+
+                        <strong>
+                            أسعار واضحة
+                        </strong>
+
+                        <span>
+                            مقارنة الخيارات قبل الحجز.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         Restaurants
+    =================================================== -->
+
+    <section
+        class="home-section"
+        id="restaurants"
+    >
+
+        <div class="home-container">
+
+            <div class="home-section-title">
+
+                <span class="home-section-badge">
+                    مذاق عسير
+                </span>
+
+                <h2>
+                    مطاعم وكافيهات
+                </h2>
+
+                <p>
+                    استمتع بتجارب الطعام والقهوة
+                    وسط أجواء عسير المميزة.
+                </p>
+
+            </div>
+
+
+            <div class="cards-grid">
+
+                <article class="listing-card">
+
+                    <div class="listing-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"
+                            alt="مطعم"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="listing-body">
+
+                        <span class="listing-location">
+                            🍽 مطعم
+                        </span>
+
+                        <h3>
+                            مذاق الجنوب
+                        </h3>
+
+                        <p class="listing-desc">
+                            تجربة تجمع الأطباق المحلية
+                            مع أجواء عصرية.
+                        </p>
+
+                        <div class="listing-footer">
+
+                            <span class="listing-rating">
+                                ★ 4.8
+                            </span>
+
+                            <a
+                                href="#"
+                                class="listing-link"
+                            >
+                                احجز طاولة ←
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="listing-card">
+
+                    <div class="listing-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80"
+                            alt="كافيه"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="listing-body">
+
+                        <span class="listing-location">
+                            ☕ كافيه
+                        </span>
+
+                        <h3>
+                            ضباب كافيه
+                        </h3>
+
+                        <p class="listing-desc">
+                            جلسات هادئة وقهوة مميزة
+                            مع إطلالة جميلة.
+                        </p>
+
+                        <div class="listing-footer">
+
+                            <span class="listing-rating">
+                                ★ 4.7
+                            </span>
+
+                            <a
+                                href="#"
+                                class="listing-link"
+                            >
+                                عرض التفاصيل ←
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="listing-card">
+
+                    <div class="listing-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80"
+                            alt="مقهى سياحي"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="listing-body">
+
+                        <span class="listing-location">
+                            ☕ جلسات
+                        </span>
+
+                        <h3>
+                            مطل عسير
+                        </h3>
+
+                        <p class="listing-desc">
+                            جلسة بإطلالة مناسبة
+                            للأصدقاء والعائلات.
+                        </p>
+
+                        <div class="listing-footer">
+
+                            <span class="listing-rating">
+                                ★ 4.9
+                            </span>
+
+                            <a
+                                href="#"
+                                class="listing-link"
+                            >
+                                عرض التفاصيل ←
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         About / Stats
+    =================================================== -->
+
+    <section
+        class="home-section"
+        id="about"
+    >
+
+        <div class="home-container">
+
+            <div class="home-section-title">
+
+                <span class="home-section-badge">
+                    منصتك السياحية
+                </span>
+
+                <h2>
+                    كل ما تحتاجه لرحلتك
+                </h2>
+
+                <p>
+                    هدفنا جمع خدمات السياحة في منطقة
+                    عسير في منصة واحدة سهلة الاستخدام.
+                </p>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span class="stat-number">
+                        01
+                    </span>
+
+                    <span class="stat-label">
+                        منصة موحدة
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-number">
+                        04
+                    </span>
+
+                    <span class="stat-label">
+                        خدمات رئيسية
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-number">
+                        100%
+                    </span>
+
+                    <span class="stat-label">
+                        تركيز على عسير
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-number">
+                        24/7
+                    </span>
+
+                    <span class="stat-label">
+                        استكشاف وحجز
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ======================================================
+     استدعاء الشريط السفلي
+====================================================== -->
+
+{% include "footer.html" %}
+
+
+<script>
+
+    (() => {
+
+        "use strict";
+
+
+        /* ==============================================
+           Search Tabs
+        ============================================== */
+
+        const tabs =
+            document.querySelectorAll(
+                ".search-tab"
+            );
+
+
+        tabs.forEach((tab) => {
+
+            tab.addEventListener(
+                "click",
+                () => {
+
+                    tabs.forEach(
+                        (item) =>
+                            item.classList.remove(
+                                "active"
+                            )
+                    );
+
+                    tab.classList.add(
+                        "active"
+                    );
+
+                }
+            );
+
+        });
+
+
+        /* ==============================================
+           Date Validation
+        ============================================== */
+
+        const checkIn =
+            document.getElementById(
+                "checkIn"
+            );
+
+        const checkOut =
+            document.getElementById(
+                "checkOut"
+            );
+
+
+        if (checkIn && checkOut) {
+
+            const today =
+                new Date()
+                    .toISOString()
+                    .split("T")[0];
+
+
+            checkIn.min = today;
+            checkOut.min = today;
+
+
+            checkIn.addEventListener(
+                "change",
+                () => {
+
+                    checkOut.min =
+                        checkIn.value || today;
+
+                    if (
+                        checkOut.value &&
+                        checkOut.value <
+                        checkIn.value
+                    ) {
+                        checkOut.value = "";
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* ==============================================
+           Temporary Search
+        ============================================== */
+
+        const searchForm =
+            document.getElementById(
+                "homeSearchForm"
+            );
+
+
+        if (searchForm) {
+
+            searchForm.addEventListener(
+                "submit",
+                (event) => {
+
+                    event.preventDefault();
+
+                    const activeTab =
+                        document.querySelector(
+                            ".search-tab.active"
+                        );
+
+                    const type =
+                        activeTab?.dataset.type ||
+                        "hotel";
+
+
+                    console.log(
+                        "نوع البحث:",
+                        type
+                    );
+
+                    /*
+                        سيتم لاحقاً ربط هذا النموذج
+                        بـ Django Views و GET parameters.
+                    */
+
+                }
+            );
+
+        }
+
+    })();
+
+</script>
+
+
+</body>
+
+</html>س

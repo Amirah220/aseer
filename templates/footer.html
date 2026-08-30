@@ -1,0 +1,743 @@
+{% load static %}
+
+<!-- ======================================================
+     Footer - منصة عسير السياحية
+====================================================== -->
+
+<style>
+
+    .aseer-footer {
+
+        background:
+            #261710;
+
+        color:
+            #e7dcd4;
+
+        margin-top: 0;
+    }
+
+
+    .aseer-footer-main {
+
+        width:
+            min(
+                1200px,
+                calc(100% - 36px)
+            );
+
+        margin-inline: auto;
+
+        padding:
+            70px 0 45px;
+
+        display: grid;
+
+        grid-template-columns:
+            1.5fr
+            1fr
+            1fr
+            1.1fr;
+
+        gap: 45px;
+    }
+
+
+    /* =========================
+       Brand
+    ========================= */
+
+    .footer-brand {
+
+        max-width: 340px;
+    }
+
+
+    .footer-brand-head {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        margin-bottom: 17px;
+    }
+
+
+    .footer-logo {
+
+        width: 53px;
+
+        height: 53px;
+
+        border-radius: 17px;
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        background:
+            linear-gradient(
+                135deg,
+                #8a5c3b,
+                #b88a5a
+            );
+
+        color: #fff;
+
+        font-size: 25px;
+    }
+
+
+    .footer-brand h3 {
+
+        font-size: 22px;
+
+        color: #fff;
+
+        line-height: 1.2;
+    }
+
+
+    .footer-brand-head span {
+
+        display: block;
+
+        color: #bca99c;
+
+        font-size: 11px;
+
+        margin-top: 4px;
+    }
+
+
+    .footer-brand p {
+
+        color: #bfaea2;
+
+        font-size: 13px;
+
+        line-height: 1.9;
+    }
+
+
+    /* =========================
+       Columns
+    ========================= */
+
+    .footer-column h4 {
+
+        color: #fff;
+
+        font-size: 15px;
+
+        margin-bottom: 18px;
+
+        position: relative;
+
+        padding-bottom: 10px;
+    }
+
+
+    .footer-column h4::after {
+
+        content: "";
+
+        position: absolute;
+
+        right: 0;
+
+        bottom: 0;
+
+        width: 30px;
+
+        height: 2px;
+
+        border-radius: 4px;
+
+        background:
+            #b88a5a;
+    }
+
+
+    .footer-links {
+
+        list-style: none;
+
+        padding: 0;
+
+        margin: 0;
+    }
+
+
+    .footer-links li {
+
+        margin-bottom: 10px;
+    }
+
+
+    .footer-links a {
+
+        color: #bfaea2;
+
+        text-decoration: none;
+
+        font-size: 13px;
+
+        transition: .2s;
+    }
+
+
+    .footer-links a:hover {
+
+        color: #fff;
+
+        padding-right: 5px;
+    }
+
+
+    /* =========================
+       Newsletter
+    ========================= */
+
+    .footer-newsletter p {
+
+        color: #bfaea2;
+
+        font-size: 13px;
+
+        margin-bottom: 15px;
+    }
+
+
+    .footer-subscribe {
+
+        display: flex;
+
+        padding: 5px;
+
+        border-radius: 13px;
+
+        background:
+            rgba(255,255,255,.07);
+
+        border:
+            1px solid rgba(255,255,255,.08);
+    }
+
+
+    .footer-subscribe input {
+
+        width: 100%;
+
+        min-width: 0;
+
+        border: 0;
+
+        outline: 0;
+
+        background: transparent;
+
+        color: #fff;
+
+        padding: 0 10px;
+    }
+
+
+    .footer-subscribe input::placeholder {
+
+        color: #99877b;
+    }
+
+
+    .footer-subscribe button {
+
+        flex-shrink: 0;
+
+        border: 0;
+
+        padding: 10px 14px;
+
+        border-radius: 10px;
+
+        background:
+            #a77b52;
+
+        color: #fff;
+
+        cursor: pointer;
+
+        font-weight: 800;
+    }
+
+
+    /* =========================
+       Social
+    ========================= */
+
+    .footer-social {
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 8px;
+
+        margin-top: 18px;
+    }
+
+
+    .footer-social a {
+
+        width: 38px;
+
+        height: 38px;
+
+        border-radius: 11px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        background:
+            rgba(255,255,255,.07);
+
+        border:
+            1px solid rgba(255,255,255,.07);
+
+        color: #fff;
+
+        text-decoration: none;
+
+        font-size: 12px;
+
+        transition: .2s;
+    }
+
+
+    .footer-social a:hover {
+
+        transform:
+            translateY(-3px);
+
+        background:
+            #765039;
+    }
+
+
+    /* =========================
+       Bottom
+    ========================= */
+
+    .aseer-footer-bottom {
+
+        border-top:
+            1px solid rgba(255,255,255,.08);
+    }
+
+
+    .aseer-footer-bottom-inner {
+
+        width:
+            min(
+                1200px,
+                calc(100% - 36px)
+            );
+
+        margin-inline: auto;
+
+        padding:
+            20px 0;
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        gap: 20px;
+
+        color: #9f8d80;
+
+        font-size: 12px;
+    }
+
+
+    .footer-policy {
+
+        display: flex;
+
+        gap: 18px;
+
+        flex-wrap: wrap;
+    }
+
+
+    .footer-policy a {
+
+        color: #9f8d80;
+
+        text-decoration: none;
+    }
+
+
+    .footer-policy a:hover {
+
+        color: #fff;
+    }
+
+
+    /* =========================
+       Responsive
+    ========================= */
+
+    @media (max-width: 900px) {
+
+        .aseer-footer-main {
+
+            grid-template-columns:
+                1fr 1fr;
+        }
+
+    }
+
+
+    @media (max-width: 600px) {
+
+        .aseer-footer-main {
+
+            grid-template-columns:
+                1fr;
+
+            padding-top: 55px;
+
+            gap: 35px;
+        }
+
+
+        .footer-brand {
+
+            max-width: none;
+        }
+
+
+        .aseer-footer-bottom-inner {
+
+            flex-direction: column;
+
+            text-align: center;
+        }
+
+
+        .footer-policy {
+
+            justify-content: center;
+        }
+
+    }
+
+</style>
+
+
+<footer class="aseer-footer">
+
+    <div class="aseer-footer-main">
+
+
+        <!-- Brand -->
+        <div class="footer-brand">
+
+            <div class="footer-brand-head">
+
+                <div class="footer-logo">
+                    ⛰
+                </div>
+
+                <div>
+
+                    <h3>
+                        عسير
+                    </h3>
+
+                    <span>
+                        منصة سياحية متكاملة
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+                اكتشف منطقة عسير واحجز إقامتك
+                وسيارتك ومطعمك المفضل من خلال
+                منصة واحدة مصممة لتجعل رحلتك
+                أكثر سهولة ومتعة.
+            </p>
+
+
+            <div class="footer-social">
+
+                <a
+                    href="#"
+                    aria-label="Instagram"
+                >
+                    IG
+                </a>
+
+                <a
+                    href="#"
+                    aria-label="X"
+                >
+                    X
+                </a>
+
+                <a
+                    href="#"
+                    aria-label="Snapchat"
+                >
+                    SC
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Services -->
+        <div class="footer-column">
+
+            <h4>
+                الخدمات
+            </h4>
+
+            <ul class="footer-links">
+
+                <li>
+                    <a href="#hotels">
+                        الفنادق
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#vehicles">
+                        تأجير السيارات
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#restaurants">
+                        المطاعم
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#restaurants">
+                        الكافيهات
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- Explore -->
+        <div class="footer-column">
+
+            <h4>
+                اكتشف عسير
+            </h4>
+
+            <ul class="footer-links">
+
+                <li>
+                    <a href="#destinations">
+                        أبها
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#destinations">
+                        السودة
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#destinations">
+                        خميس مشيط
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#destinations">
+                        النماص
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#destinations">
+                        تنومة
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- Newsletter -->
+        <div class="footer-column footer-newsletter">
+
+            <h4>
+                كن قريبًا من عسير
+            </h4>
+
+            <p>
+                اشترك ليصلك جديد الوجهات
+                والعروض السياحية.
+            </p>
+
+
+            <form
+                class="footer-subscribe"
+                id="footerSubscribe"
+            >
+
+                <input
+                    type="email"
+                    id="footerEmail"
+                    placeholder="بريدك الإلكتروني"
+                    maxlength="254"
+                    required
+                >
+
+                <button type="submit">
+                    اشترك
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <div class="aseer-footer-bottom">
+
+        <div class="aseer-footer-bottom-inner">
+
+            <span>
+                © <span id="footerYear"></span>
+                منصة عسير السياحية.
+                جميع الحقوق محفوظة.
+            </span>
+
+
+            <div class="footer-policy">
+
+                <a href="#">
+                    سياسة الخصوصية
+                </a>
+
+                <a href="#">
+                    الشروط والأحكام
+                </a>
+
+                <a href="#">
+                    تواصل معنا
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    (() => {
+
+        "use strict";
+
+
+        /* =========================
+           Current Year
+        ========================= */
+
+        const yearElement =
+            document.getElementById(
+                "footerYear"
+            );
+
+        if (yearElement) {
+
+            yearElement.textContent =
+                new Date().getFullYear();
+
+        }
+
+
+        /* =========================
+           Newsletter - مؤقت
+        ========================= */
+
+        const form =
+            document.getElementById(
+                "footerSubscribe"
+            );
+
+        const emailInput =
+            document.getElementById(
+                "footerEmail"
+            );
+
+
+        if (form && emailInput) {
+
+            form.addEventListener(
+                "submit",
+                (event) => {
+
+                    event.preventDefault();
+
+                    const email =
+                        emailInput.value
+                            .trim();
+
+
+                    if (
+                        !email ||
+                        !emailInput.checkValidity()
+                    ) {
+
+                        emailInput.reportValidity();
+
+                        return;
+                    }
+
+
+                    /*
+                        لاحقًا سنرسل البريد
+                        إلى Django بشكل آمن
+                        باستخدام POST + CSRF.
+                    */
+
+                    emailInput.value = "";
+
+                }
+            );
+
+        }
+
+    })();
+
+</script>
